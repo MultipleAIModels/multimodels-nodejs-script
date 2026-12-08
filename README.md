@@ -1,18 +1,22 @@
 # ablitmodels — Node.js examples
 
-Copy-paste examples for the [ablitmodels](https://ablitmodels.com) API: every top AI
-model — GPT, Claude, Gemini, Grok, DeepSeek, GLM, Kimi — behind **one API key** and
-**one OpenAI- and Anthropic-compatible endpoint**.
+> Every top AI model — plus uncensored ones — behind **one API key** and **one
+> OpenAI- and Anthropic-compatible endpoint**.
 
-If you already use the OpenAI or Anthropic SDK, you change two things — the base URL
-and the key — and keep the rest of your code.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Node](https://img.shields.io/badge/Node-%E2%89%A518-5fa04e.svg)](https://nodejs.org)
+[![API](https://img.shields.io/badge/API-OpenAI%20%2B%20Anthropic%20compatible-10a37f.svg)](https://ablitmodels.com/docs)
+
+A small, runnable set of Node.js examples for the [ablitmodels](https://ablitmodels.com)
+API. If you already use the OpenAI or Anthropic SDK, you change two things — the
+**base URL** and the **key** — and keep the rest of your code.
 
 ```js
 import OpenAI from "openai";
 
 const client = new OpenAI({
-  apiKey: process.env.ABLITMODELS_API_KEY,   // your sk-… key
-  baseURL: "https://ablitmodels.com/v1",      // <- the only real change
+  apiKey: process.env.ABLITMODELS_API_KEY, // your sk-… key
+  baseURL: "https://ablitmodels.com/v1",   // ← the only real change
 });
 
 const res = await client.chat.completions.create({
@@ -22,9 +26,26 @@ const res = await client.chat.completions.create({
 console.log(res.choices[0].message.content);
 ```
 
-## Setup
+---
 
-You need [Node.js](https://nodejs.org) 18 or newer and an ablitmodels API key.
+## Why ablitmodels
+
+- **One key, every provider.** GPT, Claude, Gemini, Grok, DeepSeek, GLM and Kimi
+  through a single account — switch model by changing one string.
+- **Drop-in compatible.** Works with the official OpenAI and Anthropic SDKs, and
+  with any tool that accepts a custom base URL.
+- **Uncensored & abliterated models.** Open models with the built-in refusal
+  behaviour removed — see [Uncensored models](#uncensored-models).
+- **Pay per token.** No subscription; new keys include free trial credit. Failed
+  requests are never charged.
+- **Streaming, tool calling, long context.** The full feature set you already
+  build against.
+
+---
+
+## Quickstart
+
+Requires [Node.js](https://nodejs.org) 18+ and an ablitmodels API key.
 
 ```bash
 # 1. Install dependencies
@@ -32,25 +53,119 @@ npm install
 
 # 2. Add your key
 cp .env.example .env
-#    then edit .env and set ABLITMODELS_API_KEY=sk-...
+#    then edit .env:  ABLITMODELS_API_KEY=sk-...
 ```
 
-Get a key at **[ablitmodels.com](https://ablitmodels.com)** — new keys come with free
-trial credit, and after that you pay per token with no subscription.
+Get a key at **[ablitmodels.com](https://ablitmodels.com)**.
 
-## Run the examples
+### Run the examples
 
-| Command | What it shows |
+| Command | What it demonstrates |
 | --- | --- |
-| `npm run chat` | A basic chat completion + token usage |
+| `npm run chat` | A basic chat completion, with token-usage output |
 | `npm run stream` | Streaming the reply token by token |
 | `npm run models` | Listing every available model |
-| `npm run conversation` | Multi-turn chat that keeps context |
+| `npm run conversation` | A multi-turn chat that keeps context |
 | `npm run tools` | Tool / function calling |
 | `npm run anthropic` | The Anthropic Messages API via `@anthropic-ai/sdk` |
 
 Each lives in [`examples/`](examples/) and is short and commented — read the file,
 then adapt it.
+
+---
+
+## The two API formats
+
+ablitmodels exposes both formats on the same domain, so you can use whichever SDK
+or model you prefer. Any model id works with either format.
+
+| Format | Base URL | Auth | Endpoints |
+| --- | --- | --- | --- |
+| **OpenAI-compatible** | `https://ablitmodels.com/v1` | `Authorization: Bearer sk-…` | `/chat/completions`, `/responses`, `/models` |
+| **Anthropic-compatible** | `https://ablitmodels.com` | `x-api-key: sk-…` + `anthropic-version` | `/v1/messages` |
+
+> OpenAI SDKs expect the base URL to end in `/v1`. Anthropic SDKs add
+> `/v1/messages` themselves, so their base URL has **no** `/v1`.
+
+---
+
+## Uncensored models
+
+ablitmodels also serves **abliterated** models: strong open models (GLM 5.3,
+DeepSeek V4.1) with the built-in refusal behaviour removed from the weights, so
+they answer requests standard models turn down — useful for fiction, role-play,
+and security research / red-teaming. Same capability, same long context, same key
+and API; you only change the model string.
+
+| Model | Model id |
+| --- | --- |
+| GLM 5.3 Flash Uncensored | `glm-5.3-flash-uncensored` |
+| GLM 5.3 Uncensored | `glm-5.3-uncensored` |
+| GLM 5.3 Abliterated | `glm-5.3-abliterated` |
+| DeepSeek V4.1 Flash Abliterated | `deepseek-v4.1-flash-1017-abliterated` |
+
+```js
+const res = await client.chat.completions.create({
+  model: "glm-5.3-flash-uncensored",
+  messages: [{ role: "user", content: "…" }],
+});
+```
+
+Run `npm run models` for the full, current list.
+
+---
+
+## Use it in your editor
+
+Because ablitmodels is OpenAI- and Anthropic-compatible, it works with coding
+tools that let you bring your own API.
+
+### VS Code
+
+1. Install **Cline**, **Continue**, or **Roo Code** from the Extensions view.
+2. In the extension's settings, choose the **Anthropic** provider for Claude
+   models, or **OpenAI Compatible** for any model.
+3. Enter these values, then start a task:
+
+   **Anthropic provider**
+
+   | Setting | Value |
+   | --- | --- |
+   | Base URL | `https://ablitmodels.com` |
+   | API key | `sk-…` (your key) |
+   | Model | `claude-opus-5-5` |
+
+   **OpenAI Compatible provider**
+
+   | Setting | Value |
+   | --- | --- |
+   | Base URL | `https://ablitmodels.com/v1` |
+   | API key | `sk-…` (your key) |
+   | Model | `gpt-6.1-sol` |
+
+### Other tools
+
+The same base URL and key work with **Claude Code**, **Codex**, and **OpenCode**.
+Setup for each is in the docs: **[ablitmodels.com/docs](https://ablitmodels.com/docs)**.
+
+---
+
+## Choosing a model
+
+Pass any `id` from `npm run models` as the `model`. A few to start with:
+
+| Provider | Example model id |
+| --- | --- |
+| OpenAI | `gpt-6-astra`, `gpt-6.1-sol` |
+| Anthropic | `claude-opus-5-5` |
+| Google | `gemini-4-carbon` |
+| xAI | `grok-4.7` |
+| DeepSeek | `deepseek-v4.1-flash` |
+| Uncensored | `glm-5.3-flash-uncensored` |
+
+Set a default for every example with `ABLITMODELS_MODEL` in your `.env`.
+
+---
 
 ## Raw HTTP (no SDK)
 
@@ -64,39 +179,27 @@ export ABLITMODELS_API_KEY=sk-your-key
 ./curl/anthropic-messages.sh
 ```
 
-## The two APIs
+---
 
-ablitmodels exposes both formats on the same domain, so you can use whichever SDK or
-model you like:
+## Project structure
 
-- **OpenAI-compatible** — base URL `https://ablitmodels.com/v1`, auth with
-  `Authorization: Bearer sk-…`. Endpoints: `/chat/completions`, `/responses`,
-  `/models`.
-- **Anthropic-compatible** — base URL `https://ablitmodels.com`, auth with
-  `x-api-key: sk-…` and an `anthropic-version` header. Endpoint: `/v1/messages`.
+```
+.
+├── examples/            # Node.js examples (OpenAI & Anthropic SDKs)
+├── curl/                # the same requests as raw HTTP
+├── lib/client.mjs       # shared, pre-configured OpenAI client
+├── .env.example         # copy to .env and add your key
+└── package.json
+```
 
-Any model id works with either format — pick one from `npm run models`.
-
-## Choosing a model
-
-Pass any `id` from `npm run models` as the `model`. A few to start with:
-
-| Provider | Example model id |
-| --- | --- |
-| OpenAI | `gpt-6-astra` |
-| Anthropic | `claude-opus-5-5` |
-| Google | `gemini-4-carbon` |
-| xAI | `grok-4.7` |
-| DeepSeek | `deepseek-v4.1-flash` |
-
-Set a default for every example with `ABLITMODELS_MODEL` in your `.env`.
+---
 
 ## Notes
 
-- **Keep your key secret.** `.env` is git-ignored; never commit a real `sk-…` key.
+- **Keep your key secret.** `.env` is git-ignored — never commit a real `sk-…` key.
 - Failed requests are not charged.
-- Full docs: **[ablitmodels.com/docs](https://ablitmodels.com/docs)**
+- Full documentation: **[ablitmodels.com/docs](https://ablitmodels.com/docs)**
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+[MIT](LICENSE)
