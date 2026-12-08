@@ -1,5 +1,5 @@
 {
-  "name": "ablitmodels-examples",
+  "name": "ablitmodels-nodejs",
   "version": "1.0.0",
   "description": "Node.js examples for the ablitmodels API — every top AI model behind one OpenAI- and Anthropic-compatible API.",
   "type": "module",
