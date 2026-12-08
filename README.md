@@ -1,4 +1,4 @@
-# ablitmodels-nodejs
+# MultiModels-nodejs
 
 Runnable **Node.js** examples for the [ablitmodels](https://ablitmodels.com) API,
 built on the official [`openai`](https://www.npmjs.com/package/openai) and
