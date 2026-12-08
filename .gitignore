@@ -1,0 +1,13 @@
+# Secrets — never commit your real key
+.env
+.env.local
+*.local
+
+# Dependencies
+node_modules/
+
+# Logs and OS cruft
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

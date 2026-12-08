@@ -1,0 +1,34 @@
+{
+  "name": "ablitmodels-examples",
+  "version": "1.0.0",
+  "description": "Node.js examples for the ablitmodels API — every top AI model behind one OpenAI- and Anthropic-compatible API.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "chat": "node examples/01-chat.mjs",
+    "stream": "node examples/02-chat-streaming.mjs",
+    "models": "node examples/03-list-models.mjs",
+    "conversation": "node examples/04-conversation.mjs",
+    "tools": "node examples/05-tool-calling.mjs",
+    "anthropic": "node examples/06-anthropic-messages.mjs"
+  },
+  "keywords": [
+    "ablitmodels",
+    "llm",
+    "openai",
+    "anthropic",
+    "api",
+    "gpt",
+    "claude",
+    "gemini",
+    "ai"
+  ],
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "dotenv": "^18.0.0",
+    "openai": "^7.71.0"
+  }
+}
