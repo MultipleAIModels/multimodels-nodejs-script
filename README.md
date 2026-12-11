@@ -1,16 +1,16 @@
 # MultiModels-nodejs
 
 Runnable **Node.js** examples for the [ablitmodels](https://ablitmodels.com) API,
-built on the official [`openai`](https://www.npmjs.com/package/openai) and
-[`@anthropic-ai/sdk`](https://www.npmjs.com/package/@anthropic-ai/sdk) packages.
+built on the official openai and
+@anthropic-ai/sdk packages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/Node-%E2%89%A518-5fa04e.svg)](https://nodejs.org)
 
-> **New to ablitmodels?** Start at the [overview](https://github.com/AblitModels) —
+> **New to ablitmodels?** Start at the [overview](https://github.com/MultipleAIModels) —
 > one API key for GPT, Claude, Gemini, Grok, DeepSeek, GLM and Kimi, including
 > [uncensored models](https://ablitmodels.com/docs). Prefer Python? See
-> **[ablitmodels-python](https://github.com/AblitModels/ablitmodels-python)**.
+> **[ablitmodels-python](https://github.com/MultipleAIModels/ablitmodels-python)**.
 
 ablitmodels is OpenAI-compatible, so you reuse the `openai` package and change
 only two things — the base URL and the key:
