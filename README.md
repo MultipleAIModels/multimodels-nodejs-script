@@ -10,7 +10,8 @@ built on the official openai and
 > **New to ablitmodels?** Start at the [overview](https://github.com/MultipleAIModels) —
 > one API key for GPT, Claude, Gemini, Grok, DeepSeek, GLM and Kimi, including
 > [uncensored models](https://ablitmodels.com/docs). Prefer Python? See
-> **[ablitmodels-python](https://github.com/MultipleAIModels/ablitmodels-python)**.
+> **[ablitmodels-python](https://github.com/MultipleAIModels/multimodels-python-script
+)**.
 
 ablitmodels is OpenAI-compatible, so you reuse the `openai` package and change
 only two things — the base URL and the key:
